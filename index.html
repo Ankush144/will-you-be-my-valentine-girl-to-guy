@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Proposal</title>
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    text-align: center;
+    padding: 50px;
+    background-color: #fff0f5; /* pinkish background */
+    transition: background-color 0.5s;
+  }
+
+  #message {
+    font-size: 24px;
+    margin-bottom: 40px;
+  }
+
+  #btnArea {
+    position: relative;
+    width: 350px;
+    height: 200px;
+    margin: 0 auto;
+    border: 2px dashed #ff69b4;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  button {
+    position: absolute;
+    padding: 12px 25px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    border-radius: 12px;
+    transition: all 0.3s;
+  }
+
+  #yesBtn {
+    background-color: #ff69b4;
+    color: white;
+  }
+
+  #noBtn {
+    background-color: #ffb6c1;
+    color: white;
+  }
+
+  /* Blue theme after Yes clicked */
+  .blue-theme {
+    background-color: #e6f0ff;
+  }
+
+  .blue-btn {
+    background-color: #4da6ff !important;
+    color: white !important;
+  }
+</style>
+</head>
+<body>
+
+<div id="message">I will be your Valentine 😄 Will you give me lots of gifts and go shopping with me?</div>
+
+<div id="btnArea">
+  <button id="yesBtn">Yes ❤️</button>
+  <button id="noBtn">No 💔</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const btnArea = document.getElementById("btnArea");
+const message = document.getElementById("message");
+
+// Move the No button randomly
+function moveNoButton() {
+  const area = btnArea.getBoundingClientRect();
+  const maxX = area.width - noBtn.offsetWidth;
+  const maxY = area.height - noBtn.offsetHeight;
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+// Make No button dodge cursor/touch
+noBtn.addEventListener("mouseenter", moveNoButton);
+noBtn.addEventListener("touchstart", moveNoButton);
+
+// On Yes click → change theme to blue
+yesBtn.addEventListener("click", () => {
+  document.body.classList.add("blue-theme");
+  yesBtn.classList.add("blue-btn");
+  noBtn.classList.add("blue-btn");
+  message.textContent = "Yay! 💙 You said Yes! Let's shop and have fun 💙💙💙";
+  noBtn.style.display = "none"; // hide No after Yes clicked
+  yesBtn.textContent = "💙 Love 💙";
+});
+</script>
+
+</body>
+</html>
